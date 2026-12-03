@@ -15,9 +15,51 @@ hazlehurst-hometown/
 └── README.md
 ```
 
-## Run it on your Mac
+## Get started
 
-Double-click `index.html`, or open the folder in VS Code and use the Live Server extension so the page reloads every time you save.
+You need two free tools: **VS Code**, the editor, and **Git**, which tracks changes and sends them to GitHub. Follow the steps for your computer.
+
+Helping out on someone else's copy? First click **Fork** at the top right of the repo on GitHub, then use your fork's address in step 4.
+
+### On a Mac
+
+1. **Install VS Code.** From https://code.visualstudio.com/Downloads, download the **Apple Silicon** `.dmg` (or **Intel chip** on Macs from before 2020). Open it and drag Visual Studio Code into Applications.
+2. **Install Git.** Open Terminal and run `git --version`. If Git isn't installed yet, your Mac offers to install the developer tools. Click **Install**.
+3. **Tell Git who you are.** You only do this once per computer. Use the email on your GitHub account, or GitHub's private no-reply address from **Settings > Emails**.
+
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+
+4. **Get the code.** In VS Code, press **Cmd+Shift+P**, run **Git: Clone**, paste the repo address, and pick a folder to save it in. Click **Open** when VS Code asks.
+5. **Preview the site.** Press **Cmd+Shift+X**, install the **Live Server** extension, open `index.html`, and click **Go Live** in the bottom-right corner. The page reloads every time you save.
+
+### On Windows
+
+1. **Install VS Code.** From https://code.visualstudio.com/Downloads, download the Windows **User Installer**: **x64** for most laptops, **Arm64** if yours has a Snapdragon processor. While installing, leave **Add to PATH** checked and also check **Add "Open with Code" action to Windows Explorer**.
+2. **Install Git.** Download **Git for Windows** from https://git-scm.com/downloads/win and run it. The default answers are fine, with two changes:
+   - On the default editor screen, choose **Use Visual Studio Code as Git's default editor**.
+   - On the initial branch name screen, choose **Override the default branch name** and type `main`.
+
+   Prefer the command line? Run these in PowerShell instead of the two installers:
+
+   ```powershell
+   winget install --id Microsoft.VisualStudioCode -e
+   winget install --id Git.Git -e
+   ```
+
+3. **Tell Git who you are.** Close and reopen VS Code so it finds Git, then open a terminal with **Terminal > New Terminal** and run:
+
+   ```bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"
+   ```
+
+4. **Get the code.** Press **Ctrl+Shift+P**, run **Git: Clone**, paste the repo address, and pick a folder such as Documents. Click **Open** when VS Code asks. The first time you push, a browser window opens so you can sign in to GitHub.
+5. **Preview the site.** Press **Ctrl+Shift+X**, install the **Live Server** extension, open `index.html`, and click **Go Live** in the bottom-right corner.
+
+Good to know on Windows: VS Code's terminal opens PowerShell, and every `git` command in this README works the same there. The repo's `.gitattributes` file keeps line endings consistent, so files edited on Windows and on a Mac don't show up as changed when they aren't.
 
 ## Before you publish
 
@@ -65,10 +107,24 @@ Events use `date: "YYYY-MM-DD"`. Events whose date has passed move to "Recently 
 
 ### Contributing as a friend or collaborator
 
-1. Fork the repo, or ask to be added as a collaborator.
-2. Make a branch: `git checkout -b add-listings`
-3. Edit `js/data.js`, open `index.html` to check your entry shows up, then commit and push.
-4. Open a pull request. The owner reviews it and merges.
+The `main` branch is protected, so every change goes through a pull request.
+
+1. Set up with the **Get started** steps above, cloning your fork.
+2. Make a branch for your change:
+
+   ```bash
+   git checkout -b add-listings
+   ```
+
+3. Edit `js/data.js` and check with Live Server that your entry shows up. Then commit and push:
+
+   ```bash
+   git add js/data.js
+   git commit -m "Add listings for downtown businesses"
+   git push -u origin add-listings
+   ```
+
+4. On GitHub, open a pull request into `main`. The owner reviews it, and once it's merged the live site updates on its own.
 
 ## Ideas to build next
 
