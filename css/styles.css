@@ -1,0 +1,649 @@
+/* ==========================================================
+   Hazlehurst Hometown
+   Palette: Illinois Central passenger colors (chocolate + gold)
+   with a blues indigo. Type: Big Shoulders Display + Source Serif 4.
+   ========================================================== */
+
+:root {
+  --depot: #3a2216;        /* chocolate brown: hero, timetable head, footer */
+  --depot-deep: #2c190f;
+  --gold: #f2b705;         /* signal gold: stripe, primary buttons */
+  --indigo: #24408e;       /* blues indigo: links, blues history */
+  --ink: #221c18;          /* body text */
+  --muted: #5c534c;        /* secondary text */
+  --paper: #ffffff;
+  --ballast: #eeece7;      /* tinted sections */
+  --rule: #d6d1c8;
+  --sign: #f8f7f3;         /* enamel station sign */
+
+  --font-display: "Big Shoulders Display", "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  --step--1: 0.9375rem;
+  --step-0: 1.125rem;
+  --step-1: 1.375rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2.25rem, 4.5vw, 3.25rem);
+
+  --measure: 68ch;
+  --radius: 4px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--indigo); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--depot);
+  border-radius: 2px;
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; }
+
+p { margin: 0 0 1em; }
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: var(--ballast);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--gold);
+  color: var(--depot);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  z-index: 20;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Layout helpers ---------- */
+
+.container {
+  width: min(100% - 2.5rem, 46rem);
+  margin-inline: auto;
+}
+.container--wide { width: min(100% - 2.5rem, 70rem); }
+
+.section { padding-block: clamp(3.5rem, 8vw, 6rem); }
+.section--tint { background: var(--ballast); }
+
+.section__title {
+  font-size: var(--step-3);
+  font-weight: 800;
+  color: var(--depot);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.01em;
+}
+
+.section__intro {
+  max-width: var(--measure);
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--depot-deep);
+  color: var(--sign);
+}
+
+.topbar__inner {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.03em;
+}
+
+.nav a { color: var(--sign); text-decoration: none; padding-block: 0.25rem; }
+.nav a:hover { color: var(--gold); }
+
+.nav .nav__cta {
+  color: var(--depot);
+  background: var(--gold);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius);
+}
+.nav .nav__cta:hover { color: var(--depot); background: #ffcb2b; }
+
+/* ---------- Hero: the depot station sign ---------- */
+
+.hero {
+  background: var(--depot);
+  color: var(--sign);
+  padding-block: clamp(3rem, 8vw, 5.5rem) clamp(3rem, 7vw, 4.5rem);
+}
+
+.hero__inner {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.sign {
+  position: relative;
+  /* bolt heads at the four corners of the sign */
+  background:
+    radial-gradient(circle at 14px 14px, var(--depot) 4.5px, transparent 5.5px),
+    radial-gradient(circle at calc(100% - 14px) 14px, var(--depot) 4.5px, transparent 5.5px),
+    radial-gradient(circle at 14px calc(100% - 14px), var(--depot) 4.5px, transparent 5.5px),
+    radial-gradient(circle at calc(100% - 14px) calc(100% - 14px), var(--depot) 4.5px, transparent 5.5px),
+    var(--sign);
+  color: var(--depot);
+  border: 6px solid var(--depot-deep);
+  outline: 2px solid var(--sign);
+  outline-offset: 4px;
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(1rem, 4vw, 3rem) clamp(0.75rem, 2vw, 1.25rem);
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.sign__distances {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  letter-spacing: 0.04em;
+}
+
+.sign__dir { display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap; }
+
+/* triangular pointers, drawn in CSS */
+.sign__dir--south::before,
+.sign__dir--north::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 0.4em solid transparent;
+}
+.sign__dir--south::before { border-right: 0.6em solid var(--depot); }
+.sign__dir--north::after { border-left: 0.6em solid var(--depot); }
+
+.sign__name {
+  font-weight: 800;
+  font-size: clamp(3rem, 13vw, 10rem);
+  font-stretch: condensed;
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em; /* balances the trailing letter-spacing so the word centers */
+  white-space: nowrap;
+  overflow: hidden; /* main.js shrinks the text if it would ever overflow */
+}
+
+.sign__elev {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  letter-spacing: 0.08em;
+}
+
+.hero__intro { max-width: 44rem; }
+
+.hero__lede {
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  line-height: 1.35;
+  margin-bottom: 1rem;
+}
+
+.hero__facts {
+  color: #d9cfc6;
+  max-width: var(--measure);
+  margin-bottom: 2rem;
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  line-height: 1.2;
+}
+
+.btn--gold { background: var(--gold); color: var(--depot); }
+.btn--gold:hover { background: #ffcb2b; }
+
+.btn--outline { border-color: var(--sign); color: var(--sign); }
+.btn--outline:hover { background: var(--sign); color: var(--depot); }
+
+.btn--brown { background: var(--depot); color: var(--gold); }
+.btn--brown:hover { background: var(--depot-deep); }
+
+.btn--outline-dark { border-color: var(--depot); color: var(--depot); }
+.btn--outline-dark:hover { background: var(--depot); color: var(--sign); }
+
+/* Gold and brown band, like the stripe on an Illinois Central passenger car */
+.stripe {
+  height: 18px;
+  background:
+    linear-gradient(var(--gold) 0 10px, var(--depot-deep) 10px 14px, var(--gold) 14px 18px);
+}
+
+/* ---------- Our story: history as stops along a rail line ---------- */
+
+.line {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* the track */
+.line::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  left: 5.25rem;
+  width: 6px;
+  background: var(--depot);
+  border-radius: 3px;
+}
+
+.line__stop {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  column-gap: 2.75rem;
+  position: relative;
+  padding-bottom: 2rem;
+}
+.line__stop:last-child { padding-bottom: 0; }
+
+/* the station dot */
+.line__stop::before {
+  content: "";
+  position: absolute;
+  left: calc(5.25rem - 5px);
+  top: 0.45rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 4px solid var(--depot);
+}
+
+.line__stop--blues::before { border-color: var(--indigo); background: var(--indigo); }
+
+.line__year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--depot);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.line__stop--blues .line__year { color: var(--indigo); }
+
+.line__title {
+  font-size: var(--step-2);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.line__body p { margin: 0; max-width: var(--measure); }
+
+/* ---------- See and do ---------- */
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 2.5rem 2.5rem;
+}
+
+.place {
+  border-top: 6px solid var(--depot);
+  padding-top: 1rem;
+}
+.place--blues { border-top-color: var(--indigo); }
+.place--town { border-top-color: var(--gold); }
+
+.place__theme {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+  color: var(--depot);
+  margin-bottom: 0.4rem;
+}
+.place--blues .place__theme { color: var(--indigo); }
+
+.place__name {
+  font-size: var(--step-2);
+  font-weight: 800;
+  margin-bottom: 0.6rem;
+}
+
+.place p { font-size: 1.0625rem; }
+
+.place__where {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- Events: a timetable board ---------- */
+
+.timetable {
+  border: 3px solid var(--depot);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.timetable__head,
+.timetable__row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1.1fr) 2.6fr 1.6fr;
+  gap: 1.5rem;
+  padding: 0.9rem 1.25rem;
+}
+
+.timetable__head {
+  background: var(--depot);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+
+.timetable__row { border-top: 1px solid var(--rule); }
+.timetable__row:nth-child(even) { background: #faf9f6; }
+
+.timetable__date {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  color: var(--depot);
+  font-variant-numeric: tabular-nums;
+}
+
+.timetable__time {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.timetable__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  line-height: 1.15;
+  margin-bottom: 0.3rem;
+}
+
+.timetable__desc { margin: 0; font-size: 1rem; color: var(--muted); }
+.timetable__where { font-size: 1rem; }
+.timetable__where p { margin: 0; }
+
+.timetable__empty { margin-top: 1rem; }
+
+.past { margin-top: 3rem; }
+
+.past__title {
+  font-size: var(--step-1);
+  font-weight: 800;
+  color: var(--depot);
+  margin-bottom: 0.75rem;
+}
+
+.past__list { list-style: none; margin: 0; padding: 0; }
+
+.past__list li {
+  padding-block: 0.6rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+}
+.past__list strong { color: var(--ink); font-weight: 600; }
+
+/* ---------- Directory ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.search { display: grid; gap: 0.35rem; flex: 1 1 18rem; max-width: 28rem; }
+
+.search__label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.03em;
+  color: var(--depot);
+}
+
+.search__input {
+  font: inherit;
+  font-size: 1.0625rem;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid var(--depot);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+.search__input::placeholder { color: #8a8079; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.chip {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0.03em;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--depot);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--depot);
+  cursor: pointer;
+}
+.chip:hover { background: var(--paper); }
+.chip[aria-pressed="true"] { background: var(--depot); color: var(--gold); }
+
+.results-count { color: var(--muted); font-size: 1rem; margin-bottom: 1.25rem; }
+
+.listings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1rem;
+}
+
+.listing {
+  background: var(--paper);
+  border-left: 6px solid var(--depot);
+  padding: 1.1rem 1.25rem 1.2rem;
+}
+.listing--church { border-left-color: var(--indigo); }
+.listing--school { border-left-color: var(--gold); }
+.listing--community { border-left-color: #6b7f3a; }
+.listing--sample { background: transparent; border: 2px dashed #a79d93; border-left: 6px solid #a79d93; }
+
+.listing__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.listing__type {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.listing__badge {
+  font-size: 0.8125rem;
+  font-style: italic;
+  color: var(--muted);
+  border: 1px solid #a79d93;
+  border-radius: 999px;
+  padding: 0 0.55rem;
+  white-space: nowrap;
+}
+
+.listing__name {
+  font-size: var(--step-1);
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.listing__desc { font-size: 1rem; margin-bottom: 0.6rem; }
+
+.listing__meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  display: grid;
+  gap: 0.15rem;
+}
+
+.listings__empty {
+  background: var(--paper);
+  border: 2px dashed #a79d93;
+  padding: 1.25rem;
+  max-width: var(--measure);
+}
+
+/* ---------- Get listed ---------- */
+
+.add { border-top: 1px solid var(--rule); }
+
+.add__ways {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 2rem 3rem;
+}
+
+.add__heading {
+  font-size: var(--step-2);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.add__way p { max-width: 34rem; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: var(--depot-deep);
+  color: #d9cfc6;
+  padding-block: 2.5rem;
+  font-size: 1rem;
+  border-top: 10px solid var(--gold);
+}
+
+.footer a { color: var(--gold); }
+
+.footer__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.footer__inner p:last-child { margin-bottom: 0; }
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 40rem) {
+  .line::before { left: 0.45rem; }
+  .line__stop {
+    grid-template-columns: 1fr;
+    padding-left: 2.25rem;
+  }
+  .line__stop::before { left: 0; top: 0.15rem; }
+  .line__year { text-align: left; margin-bottom: 0.35rem; }
+
+  .timetable__head { display: none; }
+  .timetable__row { grid-template-columns: 1fr; gap: 0.4rem; }
+
+  .sign { padding-inline: 1rem; }
+  .sign__distances { font-size: clamp(0.75rem, 3.6vw, 0.95rem); gap: 0.5rem; }
+
+  /* the menu wraps to two lines on phones, so let it scroll away */
+  .topbar { position: static; }
+  html { scroll-padding-top: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
