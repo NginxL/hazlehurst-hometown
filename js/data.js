@@ -1,5 +1,5 @@
 /*
-  Hazlehurst Hometown: site data
+  Hazlehurst Community Guide: site data
   ------------------------------
   Everything people will want to add or change lives in this file.
   To add a listing or event, copy an existing entry, paste it below,
@@ -12,7 +12,7 @@
 // Replace these before you publish.
 const SITE = {
   contactEmail: "you@example.com",
-  githubRepo: "https://github.com/YOUR-USERNAME/hazlehurst-hometown",
+  githubRepo: "https://github.com/duquantillman/hazlehurst-hometown",
   builtBy: "DuQuan Tillman Solutions",
 };
 

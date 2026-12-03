@@ -1,6 +1,6 @@
-# Hazlehurst Hometown
+# Hazlehurst Community Guide
 
-An unofficial community guide to Hazlehurst, Mississippi: town history, places to see, upcoming events, and a searchable directory of local businesses, churches, schools and organizations.
+An unofficial guide to Hazlehurst, Mississippi: town history, places to see, upcoming events, and a searchable directory of local businesses, churches, schools and organizations.
 
 Plain HTML, CSS and JavaScript. No frameworks, no build step, no server. It runs free on GitHub Pages.
 
@@ -77,14 +77,14 @@ Good to know on Windows: VS Code's terminal opens PowerShell, and every `git` co
    ```bash
    git init
    git add .
-   git commit -m "First version of Hazlehurst Hometown"
+   git commit -m "First version of Hazlehurst Community Guide"
    git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/hazlehurst-hometown.git
+   git remote add origin https://github.com/duquantillman/hazlehurst-hometown.git
    git push -u origin main
    ```
 
 3. In the repository, go to **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, pick **main** and **/ (root)**, then **Save**.
-4. After a minute or two the site is live at `https://YOUR-USERNAME.github.io/hazlehurst-hometown/`.
+4. After a minute or two the site is live at `https://duquantillman.github.io/hazlehurst-hometown/`.
 
 Every push to `main` updates the live site.
 
@@ -151,4 +151,4 @@ The `main` branch is protected, so every change goes through a pull request.
 
 ## About
 
-Hazlehurst Hometown is an unofficial community guide and is not affiliated with the City of Hazlehurst or Copiah County. Built by DuQuan Tillman Solutions.
+Hazlehurst Community Guide is an independent, unofficial site and is not affiliated with the City of Hazlehurst or Copiah County. Built by DuQuan Tillman Solutions.

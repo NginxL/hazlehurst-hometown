@@ -1,5 +1,5 @@
 /*
-  Hazlehurst Hometown: page behavior
+  Hazlehurst Community Guide: page behavior
   Renders events and directory listings from js/data.js.
   Everything is built with textContent (never innerHTML),
   so text in data.js can't inject markup into the page.
@@ -54,12 +54,12 @@
 
   function setUpLinks() {
     const email = SITE.contactEmail;
-    const subject = encodeURIComponent("Hazlehurst Hometown listing");
+    const subject = encodeURIComponent("Hazlehurst Community Guide listing");
     const mailto = "mailto:" + email + "?subject=" + subject;
 
     document.getElementById("contact-link").href = mailto;
     document.getElementById("footer-contact").href =
-      "mailto:" + email + "?subject=" + encodeURIComponent("Hazlehurst Hometown correction");
+      "mailto:" + email + "?subject=" + encodeURIComponent("Hazlehurst Community Guide correction");
 
     const repo = safeUrl(SITE.githubRepo);
     const repoLink = document.getElementById("repo-link");
